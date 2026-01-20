@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './Input.module.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import axios from 'axios';
@@ -6,32 +6,21 @@ import axios from 'axios';
 
 const Input = () => {
 
-
     let [CityName, setCityName] = useState("")
 
-    let [City, setCity] = useState("");
-
-    let [res, setRes] = useState("")
-
-    let search_city = () => {
-        setCity(...City, CityName)
-    }
+    let [City, setCity] = useState();
 
     let API_KEY = "0bb3bba34478da4ab98bddd62c31d504";
 
 
     useEffect(() => {
-        try {
+        // try {
             axios
                 .get((`https://api.openweathermap.org/data/2.5/weather?q=${CityName}&appid=${API_KEY}&units=metric`))
-                .then((response) => setRes(response))
-        } catch (error) {
-            console.log(error)
-        }
+                .then((response) => setCity(response))
+                .catch((error) => console.log(error));
 
-
-        console.log("this is useeffect function.")
-    }, [City])
+    }, [])
 
 
 
@@ -81,7 +70,8 @@ const Input = () => {
                     {/* Second Row - Big box and small boxes */}
                     <div className={`${styles.weatherBox} ${styles.bigBox}`}>
                         <div className={styles.temperature}>
-                            {`${Math.round(res.main.temp_min)}`}
+                            {/* {`${Math.round(res.main.temp_min)}`} */}
+                            karahi
                         </div>
                         <h4 className={styles.cityName}>Karachi</h4>
                     </div>
