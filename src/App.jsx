@@ -2,7 +2,7 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import Input  from './Components/Input'
+import Input  from './Screens/Input_Screen'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 
