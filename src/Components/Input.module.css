@@ -73,13 +73,15 @@ body {
 }
 
 .searchInput {
-    background-color: #ffffff;
+    
+    /* background-color: #ffffff; */
+    background-color:transparent;
     border-radius: 20px;
     box-shadow: 20px 20px 15px rgb(117, 193, 244);
     color: black;
     width: 350px;
     padding: 8px 15px;
-    border: 1px solid #ccc;
+    border: 1.5px solid rgb(20, 20, 20);
     /* border-radius: 10px 10 10 14px; */
     border-radius: 25px;
     font-size: 16px;
