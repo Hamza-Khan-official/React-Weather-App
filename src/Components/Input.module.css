@@ -80,21 +80,22 @@ body {
     width: 350px;
     padding: 8px 15px;
     border: 1px solid #ccc;
-    border-radius: 4px 0 0 4px;
+    /* border-radius: 10px 10 10 14px; */
+    border-radius: 25px;
     font-size: 16px;
     outline: none;
 }
 
-.btnSearch {
+/* .btnSearch {
     padding: 8px 20px;
     background-color: #198754;
     color: white;
     border: none;
     cursor: pointer;
     font-size: 16px;
-}
+} */
 
-.btnClear {
+/* .btnClear {
     padding: 8px 20px;
     background-color: #0dcaf0;
     color: white;
@@ -102,7 +103,7 @@ body {
     border-radius: 0 4px 4px 0;
     cursor: pointer;
     font-size: 16px;
-}
+} */
 
 /* Weather Grid - CSS Grid Layout */
 .weatherGrid {
@@ -194,3 +195,175 @@ body {
         width: 180px;
     }
 } */
+
+
+/* Search Button */
+
+.btnSearch {
+  position: relative;
+  background: transparent;
+  color: black !important;
+  font-size: 16px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: none;
+  padding: 15px 25px;
+  cursor: pointer;
+  perspective: 30rem;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.308);
+}
+
+.anker {
+  position: relative;
+  z-index: 2;
+  color: black;
+  text-decoration: none;
+}
+
+.btnSearch::before {
+  content: "";
+  color: black !important;
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 30px;
+  background: linear-gradient(
+    320deg,
+    rgb(33, 136, 214),
+    rgb(113, 231, 252)
+  );
+  z-index: 1;
+  transition: background 3s;
+}
+
+.btnSearch:hover::before {
+  animation: rotate 1s;
+  transition: all 0.5s;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateY(180deg);
+  }
+
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+
+/* Clear Button -------------------------------------------------------------------------*/
+
+.btnClear {
+  cursor: pointer;
+  font-size: 1.4rem;
+  border-radius: 16px;
+  border: none;
+  padding: 2px;
+  position: relative;
+  background: radial-gradient(
+    circle 80px at 80% -10%,
+    #ffffff,
+    #181b1b
+  );
+  transition: background 0.3s, transform 0.3s;
+}
+
+/* Button hover */
+.btnClear:hover {
+  background: radial-gradient(
+    circle 80px at 80% -10%,
+    #489696,
+    #7ab6eb
+  );
+  transform: scale(0.98);
+}
+
+/* Button glow layer */
+.btnClear::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 65%;   
+  height: 60%;
+  border-radius: 120px;
+  box-shadow: 0 0 20px #ffffff38;
+  z-index: -1;
+  transition: box-shadow 0.3s;
+}
+
+.btnClear:hover::after {
+  box-shadow: 0 0 10px #ffffff18;
+}
+
+/* Blob left side */
+.blob1 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70px;
+  height: 100%;
+  border-radius: 16px;
+  background: radial-gradient(
+    circle 60px at 0% 100%,
+    #3fe9ff,
+    #0000ff80,
+    transparent
+  );
+  box-shadow: -10px 10px 30px #0051ff2d;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Blob hover shadow (BLUE FIX) */
+.btnClear:hover .blob1 {
+  box-shadow:
+    -5px 5px 20px rgba(0, 140, 255, 0.7),
+    0 0 30px rgba(0, 180, 255, 0.5);
+}
+
+/* Inner button */
+.inner {
+  position: relative;
+  z-index: 3;
+  padding: 10px 20px;
+  border-radius: 24px;
+  color: #ffffff;
+  background: radial-gradient(
+    circle 80px at 80% -50%,
+    #777777,
+    #0f1111
+  );
+  transition: background 0.3s;
+}
+
+.btnClear:hover .inner {
+  background: radial-gradient(
+    circle 80px at 80% -50%,
+    #333333,
+    #0f0f0f
+  );
+}
+
+/* Inner overlay glow */
+.inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: radial-gradient(
+    circle 60px at 0% 100%,
+    #00e1ff1a,
+    #0000ff11,
+    transparent
+  );
+  transition: opacity 0.3s;
+}
+
+.btnClear:hover .inner::before {
+  opacity: 0;
+}

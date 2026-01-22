@@ -63,9 +63,13 @@ const Input = () => {
                         />
                         <button onClick={api_call} className={styles.btnSearch}
                             disabled={CityName === ""}>
-                            {CityName === "" ? "empty" : "Search"}
+                            <a className={styles.anker}> {CityName === "" ? "empty" : "Search"} </a>
                         </button>
-                        <button onClick={clear} className={styles.btnClear}>clear</button>
+                        <button onClick={clear} className={styles.btnClear}>
+                            <div class={styles.blob1}></div>
+                            <div class={styles.blob2}></div>
+                            <div class={styles.inner}>Clear</div>
+                        </button>
                     </div>
 
                     {
